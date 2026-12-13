@@ -1,0 +1,5 @@
+# Publish only the page and what it needs. Everything else stays local.
+/*
+!/.gitignore
+!/index.html
+!/assets/

@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ja" class="wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f3f0">
+<title>coffee 5 メニュー（提案用サンプル）</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/serif-300.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/photos/window.webp">
+<style>
+@font-face { font-family: 'C5 Serif'; src: url(assets/fonts/serif-300.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'C5 Serif'; src: url(assets/fonts/serif-500.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'C5 Sans'; src: url(assets/fonts/sans-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'C5 Sans'; src: url(assets/fonts/sans-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --wall: #f4f3f0;      /* plaster white: the shop's walls (cooler than cream) */
+  --wall-hi: #fbfbf9;   /* the order slip, sheets */
+  --wall-2: #e6e3dd;    /* window reveal, photo placeholder */
+  --sill: #d9d4cb;      /* the sill line under each window */
+  --ink: #2a1d15;       /* walnut: the slab counter */
+  --ink-2: #5b4c41;     /* secondary text on the wall */
+  --frame: #33291f;     /* window frames */
+  --amber: #d39a3e;     /* 琥珀: Café de L'Ambre and the shop's 琥珀の女王. Fill only, with ink text */
+  --amber-ink: #8a5412; /* amber as text on the wall */
+  --serif: 'C5 Serif', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --sans-ja: 'C5 Sans', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  --text-zh: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --text-ko: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+  --sans: var(--sans-ja);
+  --pad: clamp(18px, 5vw, 40px);
+  --bar-h: 108px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+:lang(zh) { --sans: var(--text-zh); }
+:lang(ko) { --sans: var(--text-ko); }
+:lang(ja) { --sans: var(--sans-ja); }
+/* one language, one text face: these elements carry their own font */
+body, button, .tr, .note, .sub, .hint, .slip-sub, .avoid span, .notes li, .ro, .bar .sum, .credit { font-family: var(--sans); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; scroll-padding-bottom: 124px; }
+html.wait body { visibility: hidden; }
+body { margin: 0; background: var(--wall); color: var(--ink); font-size: 16px; line-height: 1.6; padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+::selection { background: var(--amber); color: var(--ink); }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber-ink); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+.nm, .hero, h2, .desc, .big .ja, .lines .ja, .note, .notes li, .tr { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+.ribbon { background: var(--ink); color: var(--wall); font-size: 12.5px; line-height: 1.5; padding: 7px var(--pad); text-align: center; }
+
+/* ===== the wall and its long window ===== */
+.cover { padding: 18px var(--pad) 8px; max-width: 1180px; margin: 0 auto; }
+.cover-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--ink-2); letter-spacing: .08em; }
+.window { position: relative; margin: 22px calc(var(--pad) * -.35) 0; }
+.window .pane { position: relative; overflow: hidden; aspect-ratio: 2.4 / 1; background: var(--wall-2); border: 3px solid var(--frame); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.window img { width: 106%; max-width: none; height: 100%; object-fit: cover; animation: drift 14s var(--ease) both; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-5.6%); } }
+.window::after { content: ''; display: block; height: 7px; margin: 0 -10px; background: var(--sill); border-bottom: 1px solid #c8c1b6; }
+.name { margin-top: 30px; display: flex; justify-content: space-between; align-items: stretch; gap: 14px; }
+.name-l { flex: 1; min-width: 0; }
+.name .tag { margin-top: 6px; }
+.vert { flex: none; writing-mode: vertical-rl; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 15px; letter-spacing: .34em; color: var(--ink); border-left: 1px solid var(--ink); padding-left: 8px; margin-top: 4px; white-space: nowrap; }
+.name h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(54px, 17vw, 112px); line-height: .9; letter-spacing: .02em; }
+.name h1 b { font-weight: 500; }
+.name .tag { font-family: var(--serif); font-weight: 500; font-size: 14px; letter-spacing: .32em; color: var(--ink-2); }
+.hero { margin-top: 26px; font-size: 17px; line-height: 1.75; max-width: 34em; }
+.hero-ja { font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 5.6vw, 26px); line-height: 1.6; letter-spacing: .04em; }
+.hours { margin-top: 16px; font-size: 14px; color: var(--ink-2); max-width: 40em; }
+
+/* ===== sections ===== */
+#menu { max-width: 1180px; margin: 0 auto; }
+.sec { padding: 56px var(--pad) 8px; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 8vw, 40px); line-height: 1.2; letter-spacing: .06em; }
+.head .lat { font-family: var(--serif); font-weight: 500; font-size: 14px; letter-spacing: .3em; color: var(--ink-2); }
+.head .lat::before { content: ''; display: inline-block; width: 4px; height: 13px; background: var(--ink); margin-right: 9px; vertical-align: -1px; }
+.head .tr { flex-basis: 100%; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.note { margin-top: 12px; font-size: 14px; color: var(--ink-2); max-width: 40em; }
+
+/* long window: a scene photo in a frame with a sill */
+.long { margin: 22px 0 6px; }
+.long .pane { aspect-ratio: 5 / 2; overflow: hidden; background: var(--wall-2); border: 2px solid var(--frame); }
+.long img { width: 100%; height: 100%; object-fit: cover; }
+.long::after { content: ''; display: block; height: 5px; margin: 0 -6px; background: var(--sill); }
+.long figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+
+/* the pour list: every cup hangs from one drip line */
+.pour { position: relative; margin-top: 18px; padding-left: 22px; }
+.pour::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 26px; width: 1px; background: var(--ink); opacity: .55; }
+.cup { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0 16px; border-bottom: 1px solid var(--sill); }
+.cup > *, .row > *, .bean > *, .lines li > *, .talls > * { min-width: 0; overflow-wrap: anywhere; }
+.cup::before { content: ''; position: absolute; left: -21px; top: 25px; width: 9px; height: 12px; background: var(--ink); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; }
+.cup.on::before { background: var(--amber); box-shadow: 0 0 0 1px var(--ink); }
+.cup .o { grid-column: 1; font-size: 12.5px; letter-spacing: .12em; color: var(--ink-2); }
+.cup .nm { grid-column: 1; font-family: var(--serif); font-weight: 300; font-size: 23px; line-height: 1.35; letter-spacing: .03em; }
+.cup .tr { grid-column: 1; font-size: 14px; color: var(--ink-2); }
+.cup .side { grid-column: 2; grid-row: 1 / span 3; display: flex; align-items: center; gap: 12px; }
+.cup .o { grid-column: 1 / -1; }
+.cup .o ~ .side { grid-row: 2 / span 2; }
+
+/* tall windows: one dish per window */
+.talls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; margin-top: 22px; }
+@media (max-width: 359px) { .talls { grid-template-columns: minmax(0, 1fr); } }
+.tall .pane { aspect-ratio: 3 / 4; overflow: hidden; background: var(--wall-2); border: 2px solid var(--frame); }
+.tall img { width: 100%; height: 100%; object-fit: cover; }
+.tall .sillbar { height: 5px; margin: 0 -5px; background: var(--sill); }
+.tall .nm { margin-top: 10px; font-family: var(--serif); font-weight: 300; font-size: 19px; line-height: 1.35; letter-spacing: .02em; }
+.tall .subname { font-family: var(--serif); font-weight: 500; font-size: 14px; color: var(--amber-ink); letter-spacing: .1em; }
+.tall .tr { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin-top: 2px; }
+.tall { display: flex; flex-direction: column; }
+.tall .side { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
+
+/* plain rows (no photo) */
+.rows { margin-top: 14px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--sill); }
+.row .nm { font-family: var(--serif); font-weight: 300; font-size: 20px; line-height: 1.4; }
+.row .tr { font-size: 14px; color: var(--ink-2); }
+.row .side { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 12px; }
+.row .desc { grid-column: 1 / -1; font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+
+/* the limited parfait */
+.feat { display: grid; gap: 18px; margin-top: 22px; }
+.feat .tall { max-width: 300px; }
+.feat > div { min-width: 0; }
+.feat .desc { font-size: 15px; line-height: 1.75; }
+.feat .desc-ja { font-family: var(--serif); font-weight: 500; font-size: 16px; line-height: 1.9; }
+
+.price { font-family: var(--serif); font-weight: 500; font-size: 18px; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price small { font-size: 12px; margin-left: 2px; }
+
+/* stepper */
+.step { display: inline-flex; align-items: center; }
+.step button { width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid var(--ink); background: var(--wall-hi); transition: background-color .15s; }
+.step button svg { width: 18px; height: 18px; }
+.step.on .add { background: var(--ink); color: var(--wall); }
+.step.on [data-sub] { border-right: 0; }
+.step output { min-width: 34px; height: 44px; display: grid; place-items: center; border-block: 1.5px solid var(--ink); background: var(--wall-hi); font-family: var(--serif); font-weight: 500; font-size: 18px; }
+.step button:active { background: var(--amber); }
+
+/* beans: a roaster's table */
+.beans { margin-top: 10px; }
+.bean { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--sill); }
+.bean .nm { font-family: var(--serif); font-weight: 300; font-size: 19px; }
+.bean .tr { grid-column: 1; font-size: 13.5px; color: var(--ink-2); }
+.bean .price { grid-column: 2; grid-row: 1 / span 2; }
+.bean .step { grid-column: 3; grid-row: 1 / span 2; }
+
+/* phrases: each one a narrow window on its side */
+.phrases { display: grid; gap: 12px; margin-top: 18px; }
+.phrases button { text-align: left; width: 100%; padding: 14px 16px; background: var(--wall-hi); border: 1.5px solid var(--frame); border-bottom-width: 6px; border-bottom-color: var(--sill); }
+.phrases .ja { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.45; }
+.phrases .ro { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 700; color: var(--amber-ink); }
+.phrases .tr { display: block; font-size: 14px; color: var(--ink-2); }
+.notes { counter-reset: n; margin-top: 16px; display: grid; gap: 12px; max-width: 46em; }
+.notes li { counter-increment: n; display: grid; grid-template-columns: 26px 1fr; font-size: 15px; }
+.notes li::before { content: counter(n); font-family: var(--serif); font-weight: 500; color: var(--amber-ink); }
+.foot { padding: 30px var(--pad) 40px; max-width: 1180px; margin: 0 auto; }
+.foot .long { margin-top: 0; }
+.shopinfo { margin-top: 18px; font-size: 14px; color: var(--ink-2); display: grid; gap: 2px; }
+.shopinfo b { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink); letter-spacing: .06em; }
+.credit { margin-top: 18px; font-size: 12.5px; color: var(--ink-2); }
+
+/* ===== the sill bar: the horizon (sections) and the order ===== */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--wall-hi); border-top: 1px solid var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+.horizon { position: relative; display: flex; max-width: 1180px; margin: 0 auto; padding: 0 calc(var(--pad) - 8px); }
+.horizon::before { content: ''; position: absolute; left: var(--pad); right: var(--pad); top: 12px; height: 1px; background: var(--ink); opacity: .5; }
+.horizon a { position: relative; flex: 1; min-width: 0; height: 44px; padding-top: 19px; text-align: center; text-decoration: none; font-size: 11px; line-height: 1.2; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.horizon a::before { content: ''; position: absolute; left: 50%; top: 7px; width: 1px; height: 11px; margin-left: -.5px; background: var(--ink); transition: height .25s var(--ease), width .25s var(--ease); }
+.horizon a[aria-current='true'] { color: var(--ink); font-weight: 700; }
+.horizon a[aria-current='true']::before { width: 9px; height: 9px; margin-left: -4.5px; top: 8px; background: var(--amber); border: 1px solid var(--ink); border-radius: 50%; }
+.bar-in { display: flex; align-items: center; gap: 10px; max-width: 1180px; margin: 0 auto; padding: 4px var(--pad) 10px; min-height: 60px; }
+.lang { position: relative; }
+.lang-btn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 1.5px solid var(--ink); font-size: 13.5px; }
+.lang-btn svg { width: 18px; height: 18px; }
+.lang-menu { position: absolute; left: 0; bottom: 52px; background: var(--wall-hi); border: 1.5px solid var(--ink); min-width: 150px; box-shadow: 0 10px 30px rgba(42,29,21,.18); }
+.lang-menu button { display: block; width: 100%; text-align: left; padding: 11px 14px; min-height: 44px; }
+.lang-menu [aria-checked='true'] { font-weight: 700; background: var(--wall-2); }
+.sum { flex: 1; min-width: 0; line-height: 1.25; }
+.sum .n { font-size: 12.5px; color: var(--ink-2); }
+.sum .total { font-family: var(--serif); font-weight: 500; font-size: 21px; display: inline-block; }
+.sum .total.bump { animation: bump .35s var(--ease); }
+@keyframes bump { 40% { transform: translateY(-3px); } }
+.sum .empty { font-size: 13px; color: var(--ink-2); }
+.go { height: 48px; padding: 0 16px; white-space: nowrap; flex: none; background: var(--amber); color: var(--ink); border: 1.5px solid var(--ink); font-weight: 700; font-size: 14.5px; line-height: 1.2; }
+.go:active { transform: translateY(1px); }
+
+/* ===== sheet (order slip, a phrase shown big) ===== */
+.sheet { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--wall-hi); animation: rise .32s var(--ease); }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+.sheet-in { max-width: 640px; margin: 0 auto; padding: 22px var(--pad) 60px; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+.sheet-top h2 { font-family: var(--serif); font-weight: 500; font-size: 40px; letter-spacing: .12em; }
+.btn { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--ink); background: var(--wall-hi); font-weight: 700; font-size: 14.5px; }
+.btn.solid { background: var(--ink); color: var(--wall); }
+.btn.wide { width: 100%; min-height: 52px; }
+.slip-sub { margin-top: 12px; font-size: 14.5px; color: var(--ink-2); }
+.slip-avoid { margin-top: 16px; padding: 12px 14px; border: 2px solid var(--ink); background: var(--wall); }
+.slip-avoid b { display: block; font-size: 14px; }
+.slip-avoid span { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--sill); align-items: center; }
+.lines .ja { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.35; }
+.lines .ja small { display: block; font-size: 16px; color: var(--ink-2); }
+.lines .q { grid-column: 2; grid-row: 1 / span 2; }
+.lines .tr { font-size: 14px; color: var(--ink-2); }
+.slip-total { display: flex; justify-content: space-between; padding: 16px 0; font-family: var(--serif); font-weight: 500; font-size: 28px; border-bottom: 3px solid var(--ink); }
+.slip-total small { font-size: 15px; }
+.slip-empty { padding: 26px 0; font-size: 15px; }
+.slip-done { margin-top: 22px; color: var(--ink-2); }
+.slip-done h3 { font-size: 15px; }
+.slip-done li { display: flex; justify-content: space-between; font-family: var(--serif); font-weight: 500; font-size: 17px; padding: 5px 0; border-bottom: 1px dashed var(--sill); }
+.slip-help { margin-top: 24px; padding: 14px 16px; background: var(--wall); border: 1.5px solid var(--ink); }
+.slip-help h3 { font-size: 15px; }
+.slip-help ol { list-style: decimal; padding-left: 20px; margin-top: 6px; font-size: 14.5px; display: grid; gap: 4px; }
+.avoid { margin-top: 26px; }
+.avoid h3 { font-size: 16px; }
+.avoid p { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+.avoid ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.avoid button { min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--ink); background: var(--wall-hi); text-align: left; line-height: 1.25; }
+.avoid button b { font-family: var(--serif); font-weight: 500; font-size: 16px; display: block; }
+.avoid button span { font-size: 12.5px; color: var(--ink-2); }
+.avoid [aria-pressed='true'] { background: var(--amber); }
+.avoid [aria-pressed='true'] span { color: var(--ink); }
+.acts { margin-top: 26px; display: grid; gap: 10px; }
+.acts .hint { font-size: 13px; color: var(--ink-2); }
+.big { min-height: 80vh; display: grid; align-content: center; gap: 18px; text-align: center; }
+.big .ja { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 10vw, 60px); line-height: 1.35; }
+.big .ro { font-size: 18px; font-weight: 700; color: var(--amber-ink); }
+.big .tr { font-size: 16px; color: var(--ink-2); }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar-h) + 14px + env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 28px); padding: 10px 10px 10px 16px; background: var(--ink); color: var(--wall); font-size: 14.5px; box-shadow: 0 10px 30px rgba(42,29,21,.25); }
+.toast button { min-height: 40px; padding: 0 14px; background: var(--amber); color: var(--ink); font-weight: 700; }
+.noimg { display: grid; place-items: center; height: 100%; font-family: var(--serif); font-size: 15px; color: var(--ink-2); }
+
+/* ===== larger screens ===== */
+@media (min-width: 700px) {
+  .talls { grid-template-columns: repeat(3, 1fr); gap: 32px 22px; }
+  .pour { columns: 2; column-gap: 48px; }
+  .pour::before { display: none; }
+  .cup { break-inside: avoid; border-left: 1px solid rgba(42,29,21,.55); padding-left: 20px; margin-left: 4px; }
+  .cup::before { left: -5px; }
+  .feat { grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 32px; }
+  .feat .rows { columns: 1; }
+  .phrases { grid-template-columns: 1fr 1fr; }
+  .rows, .beans { columns: 2; column-gap: 48px; }
+  .row, .bean { break-inside: avoid; }
+}
+@media (min-width: 1000px) {
+  .window { margin-inline: 0; }
+  .window .pane { aspect-ratio: auto; height: min(48vh, 40vw); }
+  .name-l { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+  .name-l .hero { margin-top: 0; }
+  .talls { grid-template-columns: repeat(4, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<noscript><p lang="ja">このメニューの表示には JavaScript が必要です。スタッフにお声がけください。</p><p>This menu needs JavaScript. Please ask the staff for the menu.</p></noscript>
+<p class="ribbon" id="ribbon"></p>
+<div id="page">
+  <header class="cover">
+    <div class="cover-top"><p lang="ja" aria-hidden="true">佐伯・池田</p><p id="where"></p></div>
+    <div class="window"><div class="pane"><img src="assets/photos/window.webp" width="1080" height="450" alt="" fetchpriority="high" id="coverPhoto"></div></div>
+    <div class="name">
+      <div class="name-l">
+        <div><h1 aria-label="coffee 5">coffee <b>5</b></h1><p class="tag">own roast · nel drip</p></div>
+        <div><p class="hero" id="hero"></p><p class="hours" id="hours"></p></div>
+      </div>
+      <p class="vert" lang="ja" aria-hidden="true">自家焙煎　ネルドリップ</p>
+    </div>
+  </header>
+  <main id="menu"></main>
+  <footer class="foot">
+    <figure class="long"><div class="pane"><img src="assets/photos/counter.webp" width="1000" height="400" alt="" loading="lazy"></div></figure>
+    <div class="shopinfo"><b>coffee 5</b><span lang="ja">大分県佐伯市大字池田1184-1</span><span id="closed"></span></div>
+    <p class="credit" id="credit"></p>
+  </footer>
+</div>
+<div class="bar" id="bar"><nav class="horizon" id="horizon"></nav><div class="bar-in"><div class="lang" id="lang"></div><div class="sum" id="barSum"></div><span id="goWrap"></span></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+/* ============ content ============ */
+const LANGS = [
+  { code: 'ja', html: 'ja', label: '日本語' },
+  { code: 'en', html: 'en', label: 'English', short: 'EN' },
+  { code: 'zh', html: 'zh-Hans', label: '中文' },
+  { code: 'ko', html: 'ko', label: '한국어' }
+];
+const N = (en, zh, ko) => ({ en, zh, ko });
+
+const UI = {
+  ribbon: { ja: '提案用サンプルです。Googleに投稿されたメニュー写真をもとに作成しており、正式なメニューではありません。', en: '提案用サンプル · Proposal sample, built from photos of the shop’s menu posted on Google. Not the official menu.', zh: '提案用サンプル · 提案示例，依据 Google 上的菜单照片制作，并非本店正式菜单。', ko: '提案用サンプル · 제안용 샘플입니다. Google에 올라온 메뉴 사진을 바탕으로 만들었으며 정식 메뉴가 아닙니다.' },
+  where: { ja: '', en: 'Saiki, Oita', zh: '大分县佐伯市', ko: '오이타현 사이키시' },
+  hero: {
+    ja: '田んぼの中の、自家焙煎とネルドリップの珈琲店。',
+    en: 'A coffee house among the rice fields of Saiki. The beans are roasted here, and every cup is hand-poured through a flannel (nel) filter.',
+    zh: '坐落在佐伯稻田间的咖啡馆。咖啡豆自家烘焙，每一杯都用法兰绒滤布手冲。',
+    ko: '사이키의 논 한가운데 있는 커피집. 원두는 직접 로스팅하고, 한 잔 한 잔 융(플란넬) 필터로 내립니다.'
+  },
+  hours: { ja: '11:00〜18:00（金・土は21:00まで）', en: 'Open 11:00–18:00 (Fri and Sat until 21:00).', zh: '营业时间 11:00–18:00（周五、周六至21:00）。', ko: '영업 11:00–18:00 (금·토는 21:00까지).' },
+  closed: { ja: '月曜定休（祝日の場合は営業、翌火曜休み）', en: 'Closed Mondays (open on a public holiday, closed the next day).', zh: '周一休息（逢节假日照常营业，次日休息）。', ko: '월요일 휴무 (공휴일이면 영업, 다음 날 휴무).' },
+  showShort: { ja: '注文リストを見せる', en: 'Show list', zh: '出示清单', ko: '목록 보기' },
+  show: { ja: '注文リストをスタッフに見せる', en: 'Show your list to the staff', zh: '把清单给店员看', ko: '직원에게 목록 보여주기' },
+  items: { ja: '点', en: 'items', zh: '件', ko: '개' },
+  add: { ja: '追加', en: 'Add', zh: '添加', ko: '추가' },
+  remove: { ja: '減らす', en: 'Remove', zh: '减少', ko: '빼기' },
+  back: { ja: 'メニューに戻る', en: 'Back to menu', zh: '返回菜单', ko: '메뉴로 돌아가기' },
+  slipSub: { ja: 'この画面をスタッフにお見せください', en: 'Show this screen to the staff — it is in Japanese for them.', zh: '请把此画面出示给店员（已显示为日语）。', ko: '이 화면을 직원에게 보여 주세요. 일본어로 표시되어 있습니다.' },
+  clear: { ja: 'リストを消す', en: 'Clear list', zh: '清空清单', ko: '목록 비우기' },
+  cleared: { ja: 'リストを消しました', en: 'List cleared', zh: '清单已清空', ko: '목록을 비웠습니다' },
+  callH: { ja: 'リストができたら', en: 'When your list is ready', zh: '点好后', ko: '목록이 준비되면' },
+  callSteps: {
+    ja: ['手を挙げて「すみません」とお声がけください。', 'この画面をスタッフにお見せください。', 'ご注文が通ったら、下の「注文済みにする」を押してください。'],
+    en: ['Raise your hand and say “Sumimasen!” (excuse me).', 'Show them this screen.', 'Once they have taken your order, tap “Staff took my order ✓” below.'],
+    zh: ['举手说“斯米马森！”（不好意思）。', '把这个画面给店员看。', '店员记下后，点下方的“店员已记下 ✓”。'],
+    ko: ['손을 들고 “스미마센!”(저기요)이라고 말하세요.', '이 화면을 직원에게 보여 주세요.', '직원이 주문을 받으면 아래의 “직원이 받았어요 ✓”를 누르세요.']
+  },
+  phrasesNav: { ja: '会話', en: 'Phrases', zh: '常用语', ko: '표현' },
+  phrasesH: { ja: '指さし会話', en: 'Useful phrases', zh: '常用语', ko: '유용한 표현' },
+  phrasesHint: { ja: '押すと大きく表示されます。スタッフにお見せください。', en: 'Say it the way the amber line reads, or tap one to show it big to the staff.', zh: '照着琥珀色的读音说出来，或点一下放大给店员看。', ko: '호박색 발음대로 말하거나, 눌러서 크게 띄워 직원에게 보여 주세요.' },
+  close: { ja: '閉じる', en: 'Close', zh: '关闭', ko: '닫기' },
+  maxQty: { ja: '1品につき20個までです。それ以上はスタッフにお伝えください。', en: 'Up to 20 of each item here. For more, please ask the staff.', zh: '每样最多20份。如需更多，请告诉店员。', ko: '한 메뉴당 20개까지입니다. 더 필요하면 직원에게 말씀해 주세요.' },
+  undo: { ja: '元に戻す', en: 'Undo', zh: '撤销', ko: '되돌리기' },
+  markSent: { ja: '注文済みにする', en: 'Staff took my order ✓', zh: '店员已记下 ✓', ko: '직원이 받았어요 ✓' },
+  markHint: { ja: 'スタッフが注文を受けたら押してください。次は追加分だけが表示されます。', en: 'Tap this once the staff have taken your order. Next time, only new items are shown.', zh: '店员记下后请点这里。下次只显示新加的项目。', ko: '직원이 주문을 받은 뒤 누르세요. 다음에는 새로 추가한 것만 보입니다.' },
+  sentToast: { ja: '注文済みにしました', en: 'Marked as ordered', zh: '已标记为已点单', ko: '주문 완료로 표시했습니다' },
+  doneH: { ja: '注文済み', en: 'Already ordered', zh: '已点的', ko: '주문한 메뉴' },
+  noNew: { ja: '新しい注文はありません。メニューの＋で追加できます。', en: 'Nothing new yet. Tap + on the menu to add more.', zh: '还没有新加的。在菜单上点＋即可追加。', ko: '아직 추가한 것이 없습니다. 메뉴에서 +를 누르세요.' },
+  avoidQ: { ja: 'アレルギー・食べられないもの', en: 'Allergies or food you can’t have', zh: '过敏或不能吃的食物', ko: '알레르기·못 먹는 음식' },
+  avoidHint: { ja: 'あてはまるものをすべて選んでください。リストの一番上に表示されます。', en: 'Tap all that apply. The staff will see them in Japanese at the top of your list.', zh: '请点选所有适用项。店员会在清单顶部看到日语说明。', ko: '해당하는 것을 모두 누르세요. 목록 맨 위에 일본어로 표시됩니다.' },
+  notesH: { ja: 'ご案内', en: 'Good to know', zh: '须知', ko: '안내' },
+  notes: {
+    ja: ['どの珈琲もデミタス（50cc）にできます。お値段はスタッフにお尋ねください。', 'ミルク・砂糖をご利用の方は、遠慮なくお声がけください。', 'デザートはすべて店内で手作りしています。', 'パフェには珈琲リキュールをかけてお召し上がりいただきます。20歳未満の方・お車を運転される方はお申し出ください。', 'コーヒー豆は挽いた状態でもお渡しできます。', 'アレルギーのある方は、ご注文前にスタッフへお知らせください。', '価格はすべて税込です。'],
+    en: ['Any coffee can be made as a 50 cc demitasse. Please ask the staff for the price.', 'Milk and sugar are not set out: just ask.', 'Every dessert is made here in the shop.', 'The parfait comes with coffee liqueur to pour over it. If you are under 20 or driving, please tell the staff.', 'Beans can be ground for you: tell the staff when you order.', 'If you have an allergy, open your order list and tap “Allergies or food you can’t have”: it is shown to the staff in Japanese.', 'All prices include tax.'],
+    zh: ['任何咖啡都可以做成50毫升的小杯（Demitasse），价格请询问店员。', '需要牛奶或糖时，请告诉店员。', '所有甜点都在店内手工制作。', '芭菲需淋上咖啡利口酒享用。未满20岁或驾车者，请告知店员。', '咖啡豆可以帮您磨好，点单时请告诉店员。', '如有过敏，请打开点餐清单，点“过敏或不能吃的食物”，店员会看到日语说明。', '所有价格均含税。'],
+    ko: ['모든 커피를 50cc 데미타스로 만들 수 있습니다. 가격은 직원에게 문의해 주세요.', '우유나 설탕이 필요하면 편하게 말씀해 주세요.', '디저트는 모두 가게에서 직접 만듭니다.', '파르페는 커피 리큐어를 부어 드십니다. 20세 미만이거나 운전하시는 분은 직원에게 말씀해 주세요.', '원두는 갈아서 드릴 수도 있습니다. 주문할 때 말씀해 주세요.', '알레르기가 있으면 주문 목록에서 “알레르기·못 먹는 음식”을 누르세요. 직원에게 일본어로 표시됩니다.', '모든 가격은 세금 포함입니다.']
+  },
+  empty: { ja: 'メニューの＋を押すと、ここに注文が並びます。', en: 'Tap + on anything and your order builds up here.', zh: '点击＋，订单会显示在这里。', ko: '메뉴의 +를 누르면 여기에 주문이 쌓입니다.' },
+  pourCap: { ja: 'ネルドリップ：布のフィルターで一杯ずつ', en: 'Nel drip: poured one cup at a time through a flannel filter.', zh: '法兰绒手冲：用布滤网一杯一杯冲出。', ko: '융 드립: 천 필터로 한 잔씩 내립니다.' },
+  beansCap: { ja: '店内で焙煎した豆', en: 'Beans roasted here in the shop.', zh: '店内自家烘焙的咖啡豆。', ko: '가게에서 직접 로스팅한 원두.' },
+  credit: { ja: '写真：Googleマップに投稿された写真（提案用の仮掲載）', en: 'Photos: from the shop’s Google Maps listing, placed for this proposal only.', zh: '照片：来自 Google 地图的照片，仅用于本提案。', ko: '사진: Google 지도에 올라온 사진이며, 제안용으로만 임시 사용했습니다.' },
+  navH: { ja: 'メニューの区切り', en: 'Menu sections', zh: '菜单分类', ko: '메뉴 구분' },
+  langH: { ja: '言語', en: 'Language', zh: '语言', ko: '언어' }
+};
+
+/* Prices: the printed menu with its hand-written stickers, photographed about 2 weeks before 2026-12-13 (NOTES.md).
+   Tax: the parfait card says 税込; the main card does not say (on the owner's list). */
+const ITEMS = [
+  { id: 'blend', sec: 'coffee', ja: 'ブレンド', o: 'エチオピア・コロンビア・ブラジル', price: 650, photo: 'blend', name: N('House blend: Ethiopia, Colombia and Brazil', '综合咖啡：埃塞俄比亚·哥伦比亚·巴西', '블렌드: 에티오피아, 콜롬비아, 브라질') },
+  { id: 'colombia', sec: 'coffee', ja: 'コロンビア', price: 650, name: N('Colombia', '哥伦比亚', '콜롬비아') },
+  { id: 'brazil', sec: 'coffee', ja: 'ブラジル', price: 650, name: N('Brazil', '巴西', '브라질') },
+  { id: 'kilimanjaro', sec: 'coffee', ja: 'キリマンジャロ', o: 'タンザニア', price: 650, name: N('Tanzania, Kilimanjaro', '坦桑尼亚 乞力马扎罗', '탄자니아 킬리만자로') },
+  { id: 'java', sec: 'coffee', ja: 'ジャバロブスタ', o: 'インドネシア', price: 650, name: N('Indonesia, Java Robusta', '印度尼西亚 爪哇罗布斯塔', '인도네시아 자바 로부스타') },
+  { id: 'mocha', sec: 'coffee', ja: 'モカ', o: 'エチオピア', price: 650, name: N('Ethiopia, Mocha', '埃塞俄比亚 摩卡', '에티오피아 모카') },
+  { id: 'mandheling', sec: 'coffee', ja: 'マンデリン', o: 'インドネシア', price: 650, name: N('Indonesia, Mandheling', '印度尼西亚 曼特宁', '인도네시아 만델링') },
+  { id: 'decaf', sec: 'coffee', ja: 'メキシコ', o: 'カフェインレス', price: 650, name: N('Decaf: Mexico', '低咖啡因：墨西哥', '디카페인: 멕시코') },
+
+  { id: 'blanc', sec: 'arrange', ja: 'ブラン エ ノワール', sub: '琥珀の女王', price: 750, photo: 'blanc', name: N('Blanc et Noir, “the amber queen”: cold, sweet coffee in a champagne glass with evaporated milk floated on top', '白与黑“琥珀女王”：香槟杯中的冰甜咖啡，上面浮一层淡奶', '블랑 에 누아르 “호박의 여왕”: 샴페인 잔에 담은 차갑고 달콤한 커피 위에 무가당 연유를 띄웠습니다') },
+  { id: 'icecoffee', sec: 'arrange', ja: 'アイスコーヒー', price: 700, photo: 'icecoffee', name: N('Iced coffee', '冰咖啡', '아이스커피') },
+  { id: 'aulaitice', sec: 'arrange', ja: 'カフェオレ（アイス）', price: 700, photo: 'aulait', name: N('Café au lait, iced', '咖啡欧蕾（冰）', '카페오레 (아이스)') },
+  { id: 'aulaithot', sec: 'arrange', ja: 'カフェオレ（ホット）', price: 700, name: N('Café au lait, hot', '咖啡欧蕾（热）', '카페오레 (핫)') },
+  { id: 'wiener', sec: 'arrange', ja: 'ウィンナーコーヒー', price: 700, photo: 'wiener', name: N('Wiener coffee: hot coffee under whipped cream', '维也纳咖啡：热咖啡上覆鲜奶油', '비엔나커피: 생크림을 올린 따뜻한 커피') },
+  { id: 'float', sec: 'arrange', ja: 'コーヒーフロート', price: 850, photo: 'float', name: N('Coffee float: iced coffee with ice cream', '咖啡冰淇淋浮饮：冰咖啡加冰淇淋', '커피 플로트: 아이스커피에 아이스크림') },
+
+  { id: 'cheese', sec: 'dessert', ja: 'チーズケーキ', price: 550, photo: 'cheese', name: N('Cheesecake', '芝士蛋糕', '치즈케이크') },
+  { id: 'gateau', sec: 'dessert', ja: 'ガトーショコラ', price: 550, photo: 'gateau', name: N('Gâteau au chocolat (chocolate cake)', '法式巧克力蛋糕', '가토 쇼콜라 (초콜릿 케이크)') },
+  { id: 'cookie', sec: 'dessert', ja: 'コーヒークッキー', price: 250, photo: 'cookie', name: N('Coffee cookie', '咖啡曲奇', '커피 쿠키') },
+  { id: 'jelly', sec: 'dessert', ja: 'コーヒーゼリー', price: 550, name: N('Coffee jelly', '咖啡冻', '커피 젤리') },
+  { id: 'pudding', sec: 'dessert', ja: 'コーヒープリン', price: 600, note: { ja: '数量限定', en: 'Limited number', zh: '数量有限', ko: '수량 한정' }, name: N('Coffee pudding', '咖啡布丁', '커피 푸딩') },
+  { id: 'icecream', sec: 'dessert', ja: 'アイスクリーム', price: 380, name: N('Ice cream', '冰淇淋', '아이스크림') },
+
+  { id: 'parfait', sec: 'limited', ja: 'フルーツのない珈琲屋のパフェ', price: 1200, photo: 'parfait', name: N('The coffee shop’s parfait, no fruit', '咖啡店的无水果芭菲', '과일 없는 커피집 파르페') },
+  { id: 'psetcoffee', sec: 'limited', ja: 'パフェ ドリンクセット（珈琲）', price: 1800, name: N('Parfait and a drink: coffee', '芭菲饮品套餐：咖啡', '파르페 음료 세트: 커피') },
+  { id: 'psetaulait', sec: 'limited', ja: 'パフェ ドリンクセット（カフェオレ）', price: 1800, name: N('Parfait and a drink: café au lait', '芭菲饮品套餐：咖啡欧蕾', '파르페 음료 세트: 카페오레') },
+  { id: 'psetwiener', sec: 'limited', ja: 'パフェ ドリンクセット（ウインナーコーヒー）', price: 1800, name: N('Parfait and a drink: Wiener coffee', '芭菲饮品套餐：维也纳咖啡', '파르페 음료 세트: 비엔나커피') },
+
+  { id: 'teahot', sec: 'other', ja: '紅茶（ホット）', price: 550, name: N('Black tea from Kagoshima, hot', '红茶（鹿儿岛产，热）', '홍차 (가고시마산, 핫)') },
+  { id: 'teaice', sec: 'other', ja: '紅茶（アイス）', price: 550, name: N('Black tea from Kagoshima, iced', '红茶（鹿儿岛产，冰）', '홍차 (가고시마산, 아이스)') },
+  { id: 'apple', sec: 'other', ja: 'リンゴジュース', price: 550, name: N('Apple juice: 100% pressed juice from Aomori', '苹果汁：青森产100%原榨', '사과 주스: 아오모리산 100% 착즙') },
+
+  { id: 'bblend', sec: 'beans', ja: 'ブレンド（豆100g）', price: 1050, name: N('House blend', '综合咖啡', '블렌드') },
+  { id: 'bcolombia', sec: 'beans', ja: 'コロンビア（豆100g）', price: 1000, name: N('Colombia', '哥伦比亚', '콜롬비아') },
+  { id: 'bbrazil', sec: 'beans', ja: 'ブラジル（豆100g）', price: 1000, name: N('Brazil', '巴西', '브라질') },
+  { id: 'bkilimanjaro', sec: 'beans', ja: 'キリマンジャロ（豆100g）', price: 1000, name: N('Tanzania, Kilimanjaro', '坦桑尼亚 乞力马扎罗', '탄자니아 킬리만자로') },
+  { id: 'bjava', sec: 'beans', ja: 'ジャバロブスタ（豆100g）', price: 1000, name: N('Indonesia, Java Robusta', '印度尼西亚 爪哇罗布斯塔', '인도네시아 자바 로부스타') },
+  { id: 'bmocha', sec: 'beans', ja: 'モカ（豆100g）', price: 1050, name: N('Ethiopia, Mocha', '埃塞俄比亚 摩卡', '에티오피아 모카') },
+  { id: 'bmandheling', sec: 'beans', ja: 'マンデリン（豆100g）', price: 1050, name: N('Indonesia, Mandheling', '印度尼西亚 曼特宁', '인도네시아 만델링') },
+  { id: 'bdecaf', sec: 'beans', ja: 'カフェインレス メキシコ（豆100g）', price: 1100, name: N('Decaf: Mexico', '低咖啡因：墨西哥', '디카페인: 멕시코') }
+];
+
+const SECTIONS = [
+  { id: 'coffee', ja: 'ネルドリップ珈琲', lat: 'coffee', kind: 'pour', tr: N('Hand-poured coffee, hot', '法兰绒手冲咖啡（热）', '융 드립 커피 (핫)'),
+    nav: { ja: '珈琲', en: 'coffee', zh: '咖啡', ko: '커피' },
+    note: { ja: 'どれも一杯650円。デミタス（50cc）にもできます。', en: 'Every cup ¥650. Each can also be made as a 50 cc demitasse.', zh: '每杯650日元，都可以做成50毫升的小杯。', ko: '모두 한 잔 650엔. 50cc 데미타스로도 가능합니다.' } },
+  { id: 'arrange', ja: 'アレンジ珈琲', lat: 'coffee drinks', kind: 'tall', tr: N('Iced and creamy coffee', '冰咖啡与花式咖啡', '아이스·크림 커피'),
+    nav: { ja: 'アレンジ', en: 'iced', zh: '花式', ko: '아이스' } },
+  { id: 'dessert', ja: '自家製デザート', lat: 'dessert', kind: 'tall', tr: N('Desserts, all made here', '自家制甜点', '직접 만든 디저트'),
+    nav: { ja: 'デザート', en: 'dessert', zh: '甜点', ko: '디저트' },
+    note: { ja: '当店のデザートはすべて自家製です。コーヒーと一緒にお楽しみください。', en: 'Every dessert is made here, to go with the coffee.', zh: '本店甜点全部自家制作，适合搭配咖啡。', ko: '디저트는 모두 가게에서 만들며, 커피와 잘 어울립니다.' } },
+  { id: 'limited', ja: '期間限定', lat: 'for a season', kind: 'feat', tr: N('For a limited time', '期间限定', '기간 한정'),
+    nav: { ja: '限定', en: 'season', zh: '限定', ko: '한정' },
+    desc: {
+      ja: 'コーヒーゼリー、チーズケーキ、ガトーショコラ、珈琲クッキー、アイスクリーム。上から珈琲リキュールをかけてお召し上がりください。すべて自家製のデザートです。',
+      en: 'Coffee jelly, cheesecake, gâteau au chocolat, a coffee cookie and ice cream, all made here. Pour the coffee liqueur over it at the table.',
+      zh: '咖啡冻、芝士蛋糕、法式巧克力蛋糕、咖啡曲奇和冰淇淋，全部自家制作。上桌后淋上咖啡利口酒享用。',
+      ko: '커피 젤리, 치즈케이크, 가토 쇼콜라, 커피 쿠키, 아이스크림. 모두 가게에서 만듭니다. 커피 리큐어를 부어 드세요.' },
+    note: { ja: 'セットのドリンクは、珈琲・カフェオレ・ウインナーコーヒーから選べます。', en: 'The set comes with your choice of coffee, café au lait or Wiener coffee.', zh: '套餐饮品可选咖啡、咖啡欧蕾或维也纳咖啡。', ko: '세트 음료는 커피, 카페오레, 비엔나커피 중에서 고릅니다.' } },
+  { id: 'other', ja: 'その他のお飲み物', lat: 'other drink', kind: 'rows', tr: N('Tea and juice', '红茶与果汁', '홍차·주스'),
+    nav: { ja: 'その他', en: 'other', zh: '其他', ko: '기타' } },
+  { id: 'beans', ja: '豆の量り売り', lat: 'beans', kind: 'beans', tr: N('Beans to take home, 100 g', '咖啡豆外带（100克）', '원두 판매 (100g)'),
+    nav: { ja: '豆', en: 'beans', zh: '咖啡豆', ko: '원두' },
+    note: { ja: '100gの価格です。挽いた状態でもお渡しできます。', en: 'Prices are for 100 g. They can be ground for you.', zh: '价格为100克。可以帮您磨好。', ko: '100g 가격입니다. 갈아서 드릴 수도 있습니다.' } }
+];
+
+const AVOID = [
+  { id: 'milk', ja: '乳製品', tr: N('Milk and dairy', '乳制品', '유제품') },
+  { id: 'egg', ja: '卵', tr: N('Egg', '鸡蛋', '달걀') },
+  { id: 'wheat', ja: '小麦', tr: N('Wheat', '小麦', '밀') },
+  { id: 'nuts', ja: 'ナッツ類', tr: N('Nuts', '坚果', '견과류') },
+  { id: 'soy', ja: '大豆', tr: N('Soy', '大豆', '대두') },
+  { id: 'alcohol', ja: 'アルコール（リキュール）', tr: N('Alcohol, incl. liqueur', '酒精（含利口酒）', '알코올 (리큐어 포함)') },
+  { id: 'caffeine', ja: 'カフェイン', tr: N('Caffeine', '咖啡因', '카페인') }
+];
+
+const PHRASES = [
+  { ja: 'すみません！', ro: N('Sumimasen!', '斯米马森！', '스미마센!'), tr: N('Excuse me! (to call the staff)', '不好意思！（叫店员）', '저기요! (직원 부르기)') },
+  { ja: 'おすすめは何ですか？', ro: N('Osusume wa nan desu ka?', '哦斯斯梅 哇 南 得斯 卡？', '오스스메와 난데스카?'), tr: N('What do you recommend?', '您推荐什么？', '추천은 뭐예요?') },
+  { ja: 'ミルクと砂糖をください', ro: N('Miruku to satō wo kudasai', '米鲁库 托 萨托 哦 库达塞', '미루쿠 토 사토 오 쿠다사이'), tr: N('Milk and sugar, please', '请给我牛奶和糖', '우유와 설탕 주세요') },
+  { ja: 'デミタスにできますか？', ro: N('Demitasu ni dekimasu ka?', '德米塔斯 尼 德基马斯 卡？', '데미타스니 데키마스카?'), tr: N('Can I have it as a demitasse?', '可以做成小杯吗？', '데미타스로 할 수 있나요?') },
+  { ja: 'お水をください', ro: N('Omizu wo kudasai', '哦米祖 哦 库达塞', '오미즈 오 쿠다사이'), tr: N('Some water, please', '请给我水', '물 주세요') },
+  { ja: 'お会計をお願いします', ro: N('Okaikei wo onegai shimasu', '哦卡伊开 哦 哦内该 西马斯', '오카이케이 오 오네가이 시마스'), tr: N('The bill, please', '请结账', '계산해 주세요') },
+  { ja: 'お手洗いはどこですか？', ro: N('Otearai wa doko desu ka?', '哦忒阿拉伊 哇 多扣 得斯 卡？', '오테아라이와 도코데스카?'), tr: N('Where is the toilet?', '洗手间在哪里？', '화장실이 어디예요?') },
+  { ja: 'ごちそうさまでした。おいしかったです！', ro: N('Gochisōsama deshita. Oishikatta desu!', '够奇所撒马 得西塔。哦伊西卡塔 得斯！', '고치소사마데시타. 오이시캇타데스!'), tr: N('Thank you, it was delicious!', '谢谢款待，非常好吃！', '잘 먹었습니다. 맛있었어요!') }
+];
+
+/* ============ pure helpers ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const yen = n => '¥' + n.toLocaleString('en-US');
+const yenJa = n => n.toLocaleString('ja-JP') + '円';
+const byId = id => ITEMS.find(i => i.id === id);
+const t = (key, lang) => UI[key][lang];
+const trOf = (x, lang) => lang === 'ja' ? '' : (x.name || x.tr)[lang];
+const pickLang = p => { p = (p || '').toLowerCase(); return ['ja', 'zh', 'ko'].find(c => p.startsWith(c)) || 'en'; };
+const htmlLang = lang => LANGS.find(l => l.code === lang).html;
+const entries = cart => ITEMS.filter(i => cart[i.id] > 0).map(i => ({ item: i, qty: cart[i.id] }));
+const count = cart => entries(cart).reduce((s, e) => s + e.qty, 0);
+const total = cart => entries(cart).reduce((s, e) => s + e.qty * e.item.price, 0);
+const freshOf = o => Object.fromEntries(Object.entries(o.cart).map(([k, q]) => [k, q - (o.sent[k] || 0)]).filter(([, q]) => q > 0));
+const NAV = () => [...SECTIONS, { id: 'phrases', nav: UI.phrasesNav }];
+
+const ICON = {
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+};
+
+/* ============ templates ============ */
+const label = (item, lang) => `${item.ja}${lang === 'ja' ? '' : ' / ' + trOf(item, lang)}`;
+const stepHTML = (item, qty, lang) => {
+  const add = `<button class="add" data-add="${item.id}" aria-label="${esc(t('add', lang) + ': ' + label(item, lang))}">${ICON.plus}</button>`;
+  return qty > 0
+    ? `<span class="step on" data-step="${item.id}"><button data-sub="${item.id}" aria-label="${esc(t('remove', lang) + ': ' + label(item, lang))}">${ICON.minus}</button><output aria-live="polite">${qty}</output>${add}</span>`
+    : `<span class="step" data-step="${item.id}">${add}</span>`;
+};
+const priceHTML = item => `<span class="price">${yen(item.price)}</span>`;
+const trHTML = (item, lang) => lang === 'ja' ? '' : `<p class="tr">${esc(trOf(item, lang))}</p>`;
+const noteOf = (item, lang) => item.note ? ` <small class="sub">${esc(item.note[lang])}</small>` : '';
+const nameHTML = item => `<p class="nm" lang="ja">${esc(item.ja)}</p>`;
+const imgHTML = (item, w, h) => `<div class="pane"><img src="assets/photos/${item.photo}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></div>`;
+
+const cupHTML = (item, q, lang) => `<li class="cup${q ? ' on' : ''}" data-row="${item.id}">
+  ${item.o ? `<p class="o" lang="ja">${esc(item.o)}</p>` : ''}${nameHTML(item)}${trHTML(item, lang)}
+  <div class="side">${priceHTML(item)}${stepHTML(item, q, lang)}</div></li>`;
+const tallHTML = (item, q, lang) => `<li class="tall">${imgHTML(item, 600, 800)}<div class="sillbar"></div>
+  ${nameHTML(item)}${item.sub ? `<p class="subname" lang="ja">—${esc(item.sub)}—</p>` : ''}${trHTML(item, lang)}<div class="side">${priceHTML(item)}${stepHTML(item, q, lang)}</div></li>`;
+const rowHTML = (item, q, lang) => `<li class="row"><div>${nameHTML(item).replace('</p>', noteOf(item, lang) + '</p>')}${trHTML(item, lang)}</div>
+  <div class="side">${priceHTML(item)}${stepHTML(item, q, lang)}</div></li>`;
+const beanHTML = (item, q, lang) => `<li class="bean"><p class="nm" lang="ja">${esc(item.ja.replace('（豆100g）', ''))}</p>${lang === 'ja' ? '<p class="tr">100g</p>' : `<p class="tr">${esc(trOf(item, lang))}</p>`}${priceHTML(item)}${stepHTML(item, q, lang)}</li>`;
+const longHTML = (src, cap, lang) => `<figure class="long"><div class="pane"><img src="assets/photos/${src}.webp" width="1000" height="400" alt="" loading="lazy" decoding="async"></div><figcaption>${esc(t(cap, lang))}</figcaption></figure>`;
+
+const headHTML = (s, lang) => `<div class="head"><h2 lang="ja">${s.ja}</h2><span class="lat" lang="en" aria-hidden="true">${s.lat}</span>${lang === 'ja' ? '' : `<p class="tr">${esc(s.tr[lang])}</p>`}</div>
+  ${s.note ? `<p class="note">${esc(s.note[lang])}</p>` : ''}`;
+function sectionHTML(s, cart, lang) {
+  const items = ITEMS.filter(i => i.sec === s.id), q = i => cart[i.id] || 0;
+  let body = '';
+  if (s.kind === 'pour') body = longHTML('pour', 'pourCap', lang) + `<ul class="pour">${items.map(i => cupHTML(i, q(i), lang)).join('')}</ul>`;
+  if (s.kind === 'tall') {
+    const withP = items.filter(i => i.photo), without = items.filter(i => !i.photo);
+    body = `<ul class="talls">${withP.map(i => tallHTML(i, q(i), lang)).join('')}</ul>${without.length ? `<ul class="rows">${without.map(i => rowHTML(i, q(i), lang)).join('')}</ul>` : ''}`;
+  }
+  if (s.kind === 'feat') {
+    const [lead, ...sets] = items;
+    body = `<div class="feat"><div class="tall">${imgHTML(lead, 600, 800)}<div class="sillbar"></div></div>
+      <div><p class="desc${lang === 'ja' ? ' desc-ja' : ''}">${esc(s.desc[lang])}</p>
+      <ul class="rows">${[lead, ...sets].map(i => rowHTML(i, q(i), lang)).join('')}</ul></div></div>`;
+  }
+  if (s.kind === 'rows') body = `<ul class="rows">${items.map(i => rowHTML(i, q(i), lang)).join('')}</ul>`;
+  if (s.kind === 'beans') body = longHTML('beans', 'beansCap', lang) + `<ul class="beans">${items.map(i => beanHTML(i, q(i), lang)).join('')}</ul>`;
+  return `<section class="sec" id="${s.id}" aria-labelledby="h-${s.id}">${headHTML(s, lang).replace('<h2', `<h2 id="h-${s.id}"`)}${body}</section>`;
+}
+const phrasesHTML = lang => `<section class="sec" id="phrases" aria-labelledby="h-phrases">
+  <div class="head"><h2 id="h-phrases" lang="ja">${UI.phrasesH.ja}</h2><span class="lat" lang="en" aria-hidden="true">phrases</span>${lang === 'ja' ? '' : `<p class="tr">${esc(t('phrasesH', lang))}</p>`}</div>
+  <p class="note">${esc(t('phrasesHint', lang))}</p>
+  <div class="phrases">${PHRASES.map((p, i) => `<button data-phrase="${i}"><span class="ja" lang="ja">${p.ja}</span>${lang === 'ja' ? '' : `<span class="ro">${esc(p.ro[lang])}</span><span class="tr">${esc(p.tr[lang])}</span>`}</button>`).join('')}</div></section>`;
+const notesHTML = lang => `<section class="sec" id="notes" aria-labelledby="h-notes">
+  <div class="head"><h2 id="h-notes" lang="ja">${UI.notesH.ja}</h2><span class="lat" lang="en" aria-hidden="true">notes</span>${lang === 'ja' ? '' : `<p class="tr">${esc(t('notesH', lang))}</p>`}</div>
+  <ol class="notes">${t('notes', lang).map(n => `<li>${esc(n)}</li>`).join('')}</ol></section>`;
+const horizonHTML = (lang, cur) => NAV().map(s => `<a href="#${s.id}" aria-current="${s.id === cur}" lang="${htmlLang(lang)}">${esc(s.nav[lang])}</a>`).join('');
+const langHTML = (lang, open) => `
+  <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="${open}" aria-label="${esc(t('langH', lang))}: ${LANGS.find(l => l.code === lang).label}">${ICON.globe}<span>${LANGS.find(l => l.code === lang).short || LANGS.find(l => l.code === lang).label}</span></button>
+  ${open ? `<div class="lang-menu" role="menu">${LANGS.map(l => `<button role="menuitemradio" aria-checked="${l.code === lang}" data-lang="${l.code}" lang="${l.html}">${l.label}</button>`).join('')}</div>` : ''}`;
+const sumHTML = (o, lang) => {
+  const n = count(o.cart);
+  return n ? `<p class="n">${n} ${n === 1 && lang === 'en' ? 'item' : t('items', lang)}</p><p class="total">${yen(total(o.cart))}</p>` : `<p class="empty">${t('empty', lang)}</p>`;
+};
+const avoidHTML = (o, lang) => `<div class="avoid"><h3>${t('avoidQ', lang)}</h3><p>${t('avoidHint', lang)}</p>
+  <ul>${AVOID.map(a => `<li><button data-avoid="${a.id}" aria-pressed="${o.avoid.includes(a.id)}"><b lang="ja">${a.ja}</b>${lang === 'ja' ? '' : `<span>${esc(a.tr[lang])}</span>`}</button></li>`).join('')}</ul></div>`;
+const slipHTML = (o, lang) => {
+  const fresh = freshOf(o), lines = entries(fresh), done = entries(o.sent);
+  const avoid = AVOID.filter(a => o.avoid.includes(a.id));
+  return `<div class="sheet-in">
+    <div class="sheet-top"><h2 id="sheetTitle" tabindex="-1" lang="ja">ご注文</h2><button class="btn" data-close>${t('back', lang)}</button></div>
+    ${lang === 'ja' ? '' : `<p class="slip-sub">${t('slipSub', lang)}</p>`}
+    ${avoid.length ? `<p class="slip-avoid" lang="ja"><b>食べられないもの・アレルギー</b><span>${avoid.map(a => a.ja).join('、')}</span></p>` : ''}
+    ${lines.length ? `<ul class="lines">${lines.map(({ item, qty }) => `<li>
+        <p class="ja" lang="ja">${esc(item.ja)}${item.sub ? `<small>—${esc(item.sub)}—</small>` : ''}</p>
+        <div class="q">${stepHTML(item, qty, lang)}</div>
+        ${trHTML(item, lang)}</li>`).join('')}</ul>
+      <p class="slip-total" lang="ja"><span>合計</span><span>${yenJa(total(fresh))}</span></p>`
+      : `<p class="slip-empty">${t('noNew', lang)}</p>`}
+    ${done.length ? `<div class="slip-done"><h3 lang="ja">注文済み${lang === 'ja' ? '' : ` · <span lang="${htmlLang(lang)}">${t('doneH', lang)}</span>`}</h3><ul>${done.map(({ item, qty }) => `<li lang="ja"><span>${esc(item.ja)}</span><span>×${qty}</span></li>`).join('')}</ul></div>` : ''}
+    ${lines.length ? `<div class="slip-help"><h3>${t('callH', lang)}</h3><ol>${t('callSteps', lang).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+    ${avoidHTML(o, lang)}
+    <div class="acts">
+      ${lines.length ? `<button class="btn solid wide" data-sent>${t('markSent', lang)}</button><p class="hint">${t('markHint', lang)}</p>` : ''}
+      ${count(o.cart) ? `<button class="btn wide" data-clear>${t('clear', lang)}</button>` : ''}
+    </div></div>`;
+};
+const phraseViewHTML = (p, lang) => `<div class="sheet-in"><div class="big">
+  <p class="ja" id="sheetTitle" tabindex="-1" lang="ja">${p.ja}</p>
+  ${lang === 'ja' ? '' : `<p class="ro">${esc(p.ro[lang])}</p><p class="tr">${esc(p.tr[lang])}</p>`}
+  <button class="btn wide" data-close>${t('close', lang)}</button></div></div>`;
+
+/* ============ state ============ */
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const ORDER_KEY = 'coffee5-order-v1', LANG_KEY = 'coffee5-lang', ORDER_TTL = 6 * 3600 * 1000, MAX_QTY = 20;
+const cleanMap = m => Object.fromEntries(Object.entries(m || {}).filter(([k, q]) => byId(k) && Number.isInteger(q) && q > 0 && q <= MAX_QTY));
+const cleanOrder = raw => {
+  const cart = cleanMap(raw && raw.cart), sent = cleanMap(raw && raw.sent);
+  Object.keys(sent).forEach(k => { if (!cart[k]) delete sent[k]; else sent[k] = Math.min(sent[k], cart[k]); });
+  return { cart, sent, avoid: (raw && Array.isArray(raw.avoid) ? raw.avoid : []).filter(id => AVOID.some(a => a.id === id)) };
+};
+const loadOrder = () => { try { const raw = JSON.parse(store.get(ORDER_KEY)); return raw && Date.now() - raw.at < ORDER_TTL ? cleanOrder(raw) : cleanOrder(null); } catch (e) { return cleanOrder(null); } };
+const state = { lang: store.get(LANG_KEY) || pickLang(navigator.language), order: loadOrder(), langOpen: false, view: null, phrase: 0, cur: 'coffee' };
+if (!LANGS.some(l => l.code === state.lang)) state.lang = 'en';
+const saveOrder = () => store.set(ORDER_KEY, JSON.stringify({ ...state.order, at: Date.now() }));
+const snap = () => JSON.parse(JSON.stringify(state.order));
+
+/* ============ rendering ============ */
+function renderBar(bump) {
+  $('barSum').innerHTML = sumHTML(state.order, state.lang);
+  $('goWrap').innerHTML = count(state.order.cart) ? `<button class="go" id="go" aria-label="${esc(t('show', state.lang))}">${t('showShort', state.lang)}</button>` : '';
+  if (bump) { const s = $('barSum').querySelector('.total'); if (s) s.classList.add('bump'); }
+}
+function renderHorizon() { $('horizon').innerHTML = horizonHTML(state.lang, state.cur); $('horizon').setAttribute('aria-label', t('navH', state.lang)); }
+function renderLang() { $('lang').innerHTML = langHTML(state.lang, state.langOpen); }
+function renderAll() {
+  const lang = state.lang;
+  document.documentElement.lang = htmlLang(lang);
+  const rb = t('ribbon', lang), cut = lang === 'ja' ? -1 : rb.indexOf(' · ');
+  $('ribbon').innerHTML = cut < 0 ? esc(rb) : `<span lang="ja">${esc(rb.slice(0, cut + 2))}</span>${esc(rb.slice(cut + 2))}`;
+  ['where', 'hours', 'closed', 'credit'].forEach(k => { $(k).textContent = t(k, lang); });
+  $('hero').textContent = t('hero', lang);
+  $('hero').classList.toggle('hero-ja', lang === 'ja');
+  $('menu').innerHTML = SECTIONS.map(s => sectionHTML(s, state.order.cart, lang)).join('') + phrasesHTML(lang) + notesHTML(lang);
+  renderLang(); renderBar(); renderHorizon(); renderSheet();
+}
+function renderSheet() {
+  if (!state.view) return;
+  $('sheet').innerHTML = state.view === 'slip' ? slipHTML(state.order, state.lang) : phraseViewHTML(PHRASES[state.phrase], state.lang);
+}
+/* swap one stepper in place so the page does not jump */
+function refreshSteps(id) {
+  const item = byId(id), q = state.order.cart[id] || 0;
+  document.querySelectorAll(`#menu [data-step="${id}"]`).forEach(el => { el.outerHTML = stepHTML(item, q, state.lang); });
+  document.querySelectorAll(`#menu [data-row="${id}"]`).forEach(el => el.classList.toggle('on', q > 0));
+  if (state.view === 'slip') renderSheet();
+}
+
+/* ============ the horizon follows the scroll ============ */
+let scrollTick = 0;
+function trackSection() {
+  scrollTick = 0;
+  const line = innerHeight * .35; let cur = NAV()[0].id;
+  NAV().forEach(s => { const el = $(s.id); if (el && el.getBoundingClientRect().top < line) cur = s.id; });
+  if (cur !== state.cur) { state.cur = cur; $('horizon').querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + cur)); }
+}
+addEventListener('scroll', () => { if (!scrollTick) scrollTick = requestAnimationFrame(trackSection); }, { passive: true });
+
+/* ============ actions ============ */
+function changeQty(id, d, from) {
+  const o = state.order, q = (o.cart[id] || 0) + d;
+  if (q > MAX_QTY) return showToast(t('maxQty', state.lang));
+  if (q <= 0) { delete o.cart[id]; delete o.sent[id]; } else { o.cart[id] = q; if (o.sent[id] > q) o.sent[id] = q; }
+  saveOrder(); refreshSteps(id); renderBar(d > 0);
+  const sel = `[data-step="${id}"] ${d > 0 || q > 0 ? (d > 0 ? '.add' : '[data-sub]') : '.add'}`;
+  const scope = from && from.closest('#sheet') ? $('sheet') : $('menu');
+  const el = scope.querySelector(sel) || scope.querySelector('[data-close]');
+  if (el) el.focus({ preventScroll: true });
+}
+let lastFocus = null, pendingJump = null;
+function showSheet(view, push) {
+  if (!state.view) lastFocus = document.activeElement;
+  state.view = view; renderSheet();
+  $('sheet').hidden = false; $('page').inert = true; $('bar').inert = true;
+  document.body.style.overflow = 'hidden';
+  $('sheet').scrollTop = 0; $('sheetTitle').focus({ preventScroll: true });
+  if (push) history.pushState({ sheet: view }, '');
+}
+function hideSheet() {
+  if (!state.view) return;
+  state.view = null; $('sheet').hidden = true; $('sheet').innerHTML = '';
+  $('page').inert = false; $('bar').inert = false; document.body.style.overflow = '';
+  if (pendingJump) { const id = pendingJump; pendingJump = null; return requestAnimationFrame(() => jumpTo(id)); }
+  if (lastFocus && lastFocus !== document.body && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); else { const g = $('go') || $('langBtn'); if (g) g.focus({ preventScroll: true }); }
+}
+const closeSheet = () => { if (history.state && history.state.sheet) history.back(); else hideSheet(); };
+
+let toastTimer = 0, undoFn = null;
+function showToast(msg, undo) {
+  clearTimeout(toastTimer); undoFn = undo || null;
+  $('toast').innerHTML = `<span>${esc(msg)}</span>${undo ? `<button id="undo">${t('undo', state.lang)}</button>` : ''}`;
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, undo ? 8000 : 4000);
+}
+function withUndo(msg, change) {
+  const before = snap(); change(); saveOrder(); renderAll();
+  showToast(msg, () => { state.order = before; saveOrder(); renderAll(); $('toast').hidden = true; });
+}
+function setLang(code) {
+  state.lang = code; state.langOpen = false; store.set(LANG_KEY, code); renderAll();
+  const f = $('langBtn'); if (f) f.focus();
+}
+/* sections below the screen have estimated heights until they are laid out, so a jump is corrected over a few frames */
+function jumpTo(id) {
+  const el = $(id); let n = 0;
+  const go = () => { const y = el.getBoundingClientRect().top - 8; if (Math.abs(y) > 2) scrollBy(0, y); if (++n < 8) requestAnimationFrame(go); };
+  go(); el.tabIndex = -1; el.focus({ preventScroll: true });
+}
+
+/* ============ events ============ */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, a');
+  if (!b || !e.target.closest('#lang')) { if (state.langOpen) { state.langOpen = false; renderLang(); } }
+  if (!b) return;
+  const d = b.dataset;
+  if (b.matches('.horizon a')) { e.preventDefault(); return jumpTo(b.hash.slice(1)); }
+  if (d.add) return changeQty(d.add, 1, b);
+  if (d.sub) return changeQty(d.sub, -1, b);
+  if (b.id === 'langBtn') { state.langOpen = !state.langOpen; renderLang(); const f = $('lang').querySelector(state.langOpen ? '[aria-checked="true"]' : '#langBtn'); return f.focus(); }
+  if (d.lang) return setLang(d.lang);
+  if (b.id === 'go') return showSheet('slip', true);
+  if (d.phrase) { state.phrase = Number(d.phrase); return showSheet('phrase', true); }
+  if ('close' in d) return closeSheet();
+  if (d.avoid) { const a = state.order.avoid, i = a.indexOf(d.avoid); if (i < 0) a.push(d.avoid); else a.splice(i, 1); saveOrder(); renderSheet(); const n = $('sheet').querySelector(`[data-avoid="${d.avoid}"]`); return n && n.focus({ preventScroll: true }); }
+  if ('sent' in d) { withUndo(t('sentToast', state.lang), () => { state.order.sent = { ...state.order.cart }; }); return $('sheetTitle') && $('sheetTitle').focus(); }
+  if ('clear' in d) { withUndo(t('cleared', state.lang), () => { state.order = cleanOrder({ avoid: state.order.avoid }); }); return closeSheet(); }
+  if (b.id === 'undo' && undoFn) return undoFn();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (state.langOpen) { state.langOpen = false; renderLang(); $('langBtn').focus(); }
+  else if (state.view) closeSheet();
+});
+addEventListener('popstate', e => { const v = e.state && e.state.sheet; if (v) showSheet(v, false); else hideSheet(); });
+/* a photo that fails to load: the item stays; its window shows the name instead */
+document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; const p = i.closest('.pane'); if (i.id === 'coverPhoto') { i.hidden = true; return; } if (p) { const nm = i.closest('li, .feat'); p.innerHTML = `<span class="noimg" lang="ja">${nm && nm.querySelector('.nm') ? esc(nm.querySelector('.nm').textContent) : 'coffee 5'}</span>`; } }, true);
+
+if (history.state && history.state.sheet) history.replaceState(null, '');
+renderAll();
+document.documentElement.classList.remove('wait');
+</script>
+</body>
+</html>
